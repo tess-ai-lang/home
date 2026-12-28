@@ -4,7 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-This repository (`home`) is the **official website of Tess language** (EAZY.RAG project「Tess官网」, project ID 23). It is an **empty scaffold** — only `README.md`, `LICENSE` (MIT), `.gitignore`, `.mcp.json` (gitignored) and `.claude/skills/eazy-rag-*` exist. No source code, `tess.toml`, `build.ps1`, tests, or site content have been added yet.
+This repository (`home`) is the **official website of Tess language** (EAZY.RAG project「Tess官网」, project ID 23), hosted at `tessc.org`. It is a static SPA built with **Vue 3 + Vue Router 4 + Vite 6 + markdown-it**, modeled after `X:\Project.Gitea\nuoyi\nuoyi.home`, and served as static files by Nginx (`deploy/nginx.conf`). There is no Tess app, `tess.toml`, or `build.ps1` here — it is a Node/Vite site project.
+
+## Site structure and commands
+
+- `npm install` / `npm run dev` (port 5173) / `npm run build` (outputs `dist/`, gitignored) / `npm run preview`.
+- `content/docs/*.md` and `content/tools/*.md` are the Markdown content sources (filename = URL slug, frontmatter `title`/`date`/`summary`/`tags`/`order`). `plugins/markdown.js` compiles them at build time into `{ attributes, html }` modules (raw HTML disabled, heading anchor ids).
+- `src/views/`: HomeView, AboutView, DocsView, DocView, ToolsView, ToolView, ContactView, NotFoundView. Routes: `/`, `/about`, `/docs`, `/docs/:slug`, `/tools`, `/tools/:slug`, `/contact`, 404.
+- `src/data/site.js` holds site identity (name `Tess`, domain `tessc.org`, email `inmount@live.cn`, GitHub link, nav). `src/composables/useSeo.js` updates title/description/OG/canonical.
+- `src/styles/tokens.css` design tokens (Tess primary `#15555e`, light/dark via `prefers-color-scheme`); `base.css` global styles and `.prose` Markdown styles.
+- `public/`: `favicon.svg`, `tess.svg` (logo from `delly-net/Tess/design/icon/tess.svg`), `robots.txt`.
+- Site content is simplified-Chinese only and must stay faithful to `X:\Project.Github\delly-net\Tess` README/spec — do not claim unimplemented capabilities.
+- SPA uses history routing; `deploy/nginx.conf` must keep `try_files $uri $uri/ /index.html`.
 
 Sibling repos under `../` form the Tess language ecosystem and are the reference implementations for building anything here:
 
@@ -40,4 +51,4 @@ Reference docs in sibling repos (read before writing Tess code):
 
 ## Layout and conventions
 
-- Repository is currently just the website repo shell (README/LICENSE) plus EAZY.RAG skills; any new Tess app should follow the sibling repos' layout (`tess.toml`, `build.ps1`, `VERSION`, `src/`, `tests/`, `libs/`, `doc/`, `.gitignore`).
+- Static site layout: `content/`, `plugins/`, `public/`, `src/`, `deploy/`, `dist/` (ignored), plus `README.md`/`CLAUDE.md`/`.gitignore` and EAZY.RAG skills. Any separate Tess app added later should follow the sibling repos' layout (`tess.toml`, `build.ps1`, `VERSION`, `src/`, `tests/`, `libs/`, `doc/`).

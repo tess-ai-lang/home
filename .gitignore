@@ -10,3 +10,26 @@ runtime/prebuilt/
 deploy/debain/packages
 deploy/win64/packages
 *.exe
+
+# ---> Node / Vite 构建产物
+node_modules/
+dist-ssr/
+*.local
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---> 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---> 本地环境变量
+.env
+.env.*
+!.env.example
